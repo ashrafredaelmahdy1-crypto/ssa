@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار Firebase</title>
+</head>
+<body>
+    <h1>اختبار كتابة Firebase</h1>
+    <button onclick="runTest()">تشغيل الاختبار</button>
+    <div id="output"></div>
+
+    <script type="module">
+        import { testFirebaseWrite } from './test-firebase-write.js';
+
+        window.runTest = async function() {
+            const output = document.getElementById('output');
+            output.innerHTML = 'جاري الاختبار...';
+
+            try {
+                await testFirebaseWrite();
+                output.innerHTML = 'تم الانتهاء من الاختبار - راجع Console';
+            } catch (error) {
+                output.innerHTML = 'خطأ: ' + error.message;
+            }
+        };
+    </script>
+</body>
+</html>
